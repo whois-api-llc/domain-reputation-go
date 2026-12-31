@@ -130,6 +130,10 @@ func (service domainReputationServiceOp) Get(
 		}
 	}
 
+	if respErr := checkResponse(resp.Response); respErr != nil {
+		return nil, resp, respErr
+	}
+
 	return &domainReputationResp.DomainReputationResponse, resp, nil
 }
 
